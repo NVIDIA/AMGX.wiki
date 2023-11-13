@@ -48,3 +48,7 @@ For debugging and sharing test cases, an API call is provided to output matrices
 `AMGX_write_system_distributed(const AMGX_matrix_handle mtx, const AMGX_vector_handle rhs, const AMGX_vector_handle sol, const char *filename, int allocated_halo_depth, int num_partitions, const int *partition_sizes, int partition_vector_size, const int *partition_vector)`
 
 In order to control the type of output, there is a configuration parameter, `matrix_writer`, which you can set to either `matrixmarket` or `binary`. The matrix market format is a simple readable ASCII format, useful if you want to look at the matrix, while the binary format is suited for cases where the matrix data is large.
+
+To set the writer to binary, add the following to the outermost scope of the configuration file:
+
+`"matrix_writer": "binary"`
