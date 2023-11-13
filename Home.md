@@ -32,6 +32,20 @@ You can find examples of the AmgX API in the `examples` directory, e.g., `amgx_m
 ```
 MPI_Init(&argc, &argv);    // Initialise MPI if you require multi-GPU
 cudaSetDevice(local_rank); // Set the CUDA device, potentially to the local rank (if 1 rank per GPU)
+AMGX_SAFE_CALL(AMGX_initialize());  // Initialise AmgX
+AMGX_SAFE_CALL(AMGX_register_print_callback(&print_callback)); // Pass 
+```
+
+Example print callback function that ensures only 1 MPI process outputs to stdout:
+
+```
+void print_callback(const char *msg, int length)
+{
+    int rank;
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+
+    if (rank == 0) { printf("%s", msg); }
+}
 ```
 
 # Configuration Parameters
