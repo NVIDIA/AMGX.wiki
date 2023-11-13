@@ -1,4 +1,4 @@
-# AmgX Build
+# Build AmgX
 
 AmgX uses CMake, so you can follow a standard CMake build process.
 
@@ -26,7 +26,14 @@ make install
 ```
 
 # Configuration Parameters
-## 
+
+## Performance
+
+* `"min_rows_latency_hiding": <number_of_rows>` 
+    * declared in the outermost scope of the configuration file (i.e., in the same scope as "config_version": 2)
+    * Enables latency hiding that will be disabled after <number_of_rows>
+        * Latency hiding overlaps communication and computation, with the <number_of_rows> allowing the feature to be disabled when there is not enough compute to overlap
+        * Typically a value of somewhere around 30-50000 is reasonable, but depends upon the problem and GPU
 
 # Helpful API calls
 
