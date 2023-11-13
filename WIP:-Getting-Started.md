@@ -29,7 +29,10 @@ make install
 
 You can find examples of the AmgX API in the `examples` directory, e.g., `amgx_mpi_capi.c`.
 
-
+```
+MPI_Init(&argc, &argv);    // Initialise MPI if you require multi-GPU
+cudaSetDevice(local_rank); // Set the CUDA device, potentially to the local rank (if 1 rank per GPU)
+```
 
 # Configuration Parameters
 
