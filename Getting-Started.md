@@ -27,7 +27,9 @@ make install
 
 # Boilerplate
 
-You can find examples of the AmgX API in the `examples` directory, e.g., 
+You can find examples of the AmgX API in the `examples` directory, e.g., `amgx_mpi_capi.c`.
+
+
 
 # Configuration Parameters
 
