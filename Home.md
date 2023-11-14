@@ -62,7 +62,9 @@ void print_callback(const char *msg, int length)
 
 ## Output matrix to file
 
-For debugging and sharing test cases, an API call is provided to output matrices to file:
+For debugging and sharing test cases, API calls are provided to output matrices to file:
+
+`AMGX_write_system(const AMGX_matrix_handle mtx, const AMGX_vector_handle rhs, const AMGX_vector_handle sol, const char *filename)`
 
 `AMGX_write_system_distributed(const AMGX_matrix_handle mtx, const AMGX_vector_handle rhs, const AMGX_vector_handle sol, const char *filename, int allocated_halo_depth, int num_partitions, const int *partition_sizes, int partition_vector_size, const int *partition_vector)`
 
